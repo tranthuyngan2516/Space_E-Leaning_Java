@@ -1,0 +1,105 @@
+@charset "UTF-8";
+:root {
+  --carousel-bg: #f6f7ff;
+  --carousel-border: #e6e8f5;
+  --accent: #16a34a;
+  --text: #0f172a;
+}
+
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: #fff;
+  border-bottom: 1px solid #eef1f5;
+}
+.nav-inner {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.brand-logo {
+  height: 32px;
+}
+.brand-name {
+  font-weight: 800;
+  color: #000; /* giữ đen như code Vue cuối */
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0 0 0 12px;
+  padding: 0;
+}
+.links a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.links a.router-link-active {
+  background: #f8fafc;
+  font-weight: 700;
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-ghost,
+.btn-solid,
+.user-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn-ghost {
+  background: var(--carousel-bg);
+  border: 1px solid var(--carousel-border);
+  color: var(--text);
+}
+.btn-ghost:hover { filter: brightness(0.98); }
+
+.btn-solid {
+  background: var(--accent);
+  border: 1px solid transparent;
+  color: #fff !important;
+}
+.btn-solid:hover { filter: brightness(0.95); }
+
+.user-btn {
+  background: var(--carousel-bg);
+  border: 1px solid var(--carousel-border);
+  color: var(--text);
+}
+.caret { font-size: 0.7rem; color: #94a3b8; }
+.user-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 991.98px) {
+  .links { display: none; }
+  .user-name { display: none; }
+}

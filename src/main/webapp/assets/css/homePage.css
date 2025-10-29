@@ -1,0 +1,219 @@
+.slide-wrapper {
+  background: linear-gradient(90deg, #f96d6d 0%, #fc9772 100%);
+  aspect-ratio: 27/9;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .slide-wrapper {
+    aspect-ratio: 18/9;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  .slide-gfx {
+    display: none;
+  }
+  .slide-text {
+    text-align: center;
+  }
+}
+.slide-text {
+  color: white;
+}
+.slide-btn {
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  border-radius: 99px;
+  font-weight: 600;
+  padding: 0.6rem 1.8rem;
+  transition: all 0.2s ease-in-out;
+}
+.slide-btn:hover {
+  background-color: white;
+  color: #f96d6d;
+}
+.slide-image {
+  max-width: 100%;
+  height: auto;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+.carousel-indicators {
+  justify-content: flex-start;
+  bottom: 20px;
+  margin-left: 5%;
+  margin-right: 0;
+}
+.carousel-indicators button {
+  width: 25px;
+  height: 6px;
+  border-radius: 3px;
+  background-color: #fff;
+  opacity: 0.5;
+  border: 0;
+  margin: 0 4px;
+}
+.carousel-indicators button.active {
+  opacity: 1;
+}
+.carousel-control-prev,
+.carousel-control-next {
+  width: auto;
+  opacity: 0.8;
+  padding: 0 2rem;
+}
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #212529;
+}
+.section-title .badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.4em 0.7em;
+  border-radius: 0.3rem;
+  transform: translateY(-2px);
+}
+.view-all-link {
+  color: #f05123;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.view-all-link:hover {
+  text-decoration: underline;
+}
+.course-item {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.25s ease-in-out,
+    box-shadow 0.25s ease-in-out;
+}
+.course-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+.course-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.course-thumbnail {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+.course-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.course-item:hover .course-image {
+  transform: scale(1.05);
+}
+.course-body {
+  padding: 1rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.course-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #212529;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 2.8em;
+  margin-bottom: 0.5rem;
+}
+.course-price {
+  margin-top: auto;
+}
+.price-free {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #555;
+}
+.price-new {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #d00000;
+}
+
+.blog-post-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s ease-in-out;
+}
+.blog-post-card:hover {
+  transform: translateY(-5px); 
+}
+.blog-post-card:hover .post-title {
+  color: #f05123; 
+}
+.post-thumbnail img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 12px; 
+}
+.post-body {
+  padding-top: 12px;
+}
+.post-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #212529;
+  line-height: 1.4;
+  transition: color 0.2s ease-in-out;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 2.8em; 
+  margin-bottom: 0.35rem;
+}
+.post-meta {
+  font-size: 0.875rem;
+  color: #555;
+}
+.post-meta .dot-divider {
+  margin: 0 4px;
+}

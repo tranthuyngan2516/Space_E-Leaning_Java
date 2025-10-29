@@ -1,0 +1,251 @@
+@charset "UTF-8";
+.page {
+  min-height: 100vh;
+  background: #e6f1ea; /* Light green background */
+  padding: 20px;
+  display: grid;
+  place-items: start center;
+}
+.shell {
+  width: min(980px, 96vw); /* Max width */
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.hero {
+  background: #d5eadc; /* Light green header */
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title {
+  margin: 0;
+  font-weight: 800;
+  color: #145a3a; /* Darker green text */
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.muted {
+  color: #64748b; /* Muted text color */
+}
+.btn {
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 600; /* Semi-bold */
+  cursor: pointer;
+  text-decoration: none; /* Ensure links styled as buttons look right */
+  display: inline-flex; /* Align icon and text */
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border: 1px solid #e5e7eb; /* Default border */
+}
+.btn-solid {
+  background: #10b981; /* Primary green */
+  color: #fff;
+  border-color: transparent;
+}
+.btn-solid:hover {
+    background: #059669; /* Darker green on hover */
+    color: #fff;
+}
+.btn-outline {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #374151; /* Darker gray text */
+}
+.btn-outline:hover {
+    background-color: #f9fafb; /* Light gray hover */
+}
+.w-100 {
+  width: 100%;
+}
+
+.body {
+  padding: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* Adjust column ratio */
+  gap: 16px; /* Slightly larger gap */
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px; /* Adjusted padding */
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #f8f9fa; /* Light head background */
+}
+.card-title {
+  font-weight: 700; /* Bold title */
+  color: #0f5132;
+  font-size: 1.1rem; /* Slightly smaller */
+}
+.card-body {
+  padding: 14px; /* Consistent padding */
+}
+.card.highlight {
+  border: 1px solid #a7f3d0; /* Light green border */
+  box-shadow: 0 8px 28px rgba(34, 197, 94, 0.08); /* Green shadow */
+  background-color: #f0fdf4; /* Very light green background */
+}
+
+.course {
+  display: grid;
+  grid-template-columns: 140px 1fr; /* Fixed image width */
+  gap: 14px; /* Larger gap */
+  align-items: flex-start; /* Align top */
+}
+.thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 8px; /* Slightly less rounded */
+  border: 1px solid #eef2f7;
+}
+.info .name {
+  font-weight: 700; /* Bold */
+  color: #111827;
+  font-size: 1.05rem; /* Adjust size */
+  line-height: 1.3;
+}
+.info .price {
+  margin-top: 6px;
+  font-weight: 700; /* Bold */
+  color: #dc2626; /* Red price */
+  font-size: 1.1rem; /* Adjust size */
+}
+
+.field {
+  margin-top: 1rem; /* More space */
+}
+.lbl {
+  font-weight: 600; /* Semi-bold label */
+  color: #0f5132;
+  margin-bottom: 0.4rem; /* Space below label */
+  display: block; /* Ensure block display */
+  font-size: 0.9rem;
+}
+.form-select {
+  padding: 0.5rem 0.75rem; /* BS default-ish */
+  border-radius: 8px; /* Rounded select */
+  border: 1px solid #ced4da; /* Standard border */
+  font-size: 0.95rem;
+}
+.sep {
+  height: 1px;
+  background: #e5e7eb; /* Use standard border color */
+  margin: 1rem 0; /* More space around separator */
+}
+
+.summary {
+  list-style: none;
+  margin: 0 0 1rem 0; /* Margin below summary */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Space between rows */
+  font-size: 0.95rem;
+}
+.summary .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.summary span {
+    color: #495057; /* Darker gray for labels */
+}
+.summary b {
+    color: #212529; /* Black for values */
+    font-weight: 600;
+}
+.summary .total {
+  border-top: 1px dashed #ced4da; /* Dashed border */
+  padding-top: 0.75rem; /* More padding */
+  margin-top: 0.25rem;
+}
+.summary .total span {
+    font-weight: 600;
+}
+.summary .total b {
+    font-size: 1.1rem; /* Larger total */
+    font-weight: 700;
+}
+
+
+.benefits {
+  margin-top: 1.5rem; /* More space */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem; /* Space between benefits */
+  font-size: 0.85rem; /* Smaller text */
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+.b-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569; /* Muted text */
+}
+.b-item i {
+    color: #10b981; /* Green icon */
+}
+
+.alert { /* Basic alert styling */
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 1rem;
+}
+.alert-danger {
+   background-color: #f8d7da;
+   border-color: #f5c2c7;
+   color: #842029;
+}
+.alert-warning {
+    background: #fff3cd;
+    border-color: #ffe69c;
+    color: #664d03;
+}
+
+
+@media (max-width: 991.98px) {
+  .grid-2 {
+    grid-template-columns: 1fr; /* Stack columns on medium */
+  }
+  .card.highlight {
+      order: -1; /* Move summary card to top on mobile */
+  }
+}
+
+@media (max-width: 575.98px) {
+    .course {
+        grid-template-columns: 100px 1fr; /* Smaller image on mobile */
+        gap: 10px;
+    }
+    .info .name { font-size: 1rem; }
+    .info .price { font-size: 1rem; }
+}

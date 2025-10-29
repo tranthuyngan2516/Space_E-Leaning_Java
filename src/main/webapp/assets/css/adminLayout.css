@@ -1,0 +1,71 @@
+@charset "UTF-8";
+/* Khung 2 cột: sidebar + main */
+.admin-shell{
+  --sidebar-w:260px;
+  --sidebar-w-collapsed:84px;
+  --border:rgba(0,0,0,0.06);
+  --brand:#198754;
+
+  display:grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  height:100vh;
+  overflow:hidden;
+  background:#f5f7fb;
+}
+@media (max-width:1199.98px){
+  .admin-shell{ grid-template-columns: 0 1fr; }
+}
+.admin-overlay{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.25);
+  opacity:0; visibility:hidden;
+  transition:.2s; z-index:1035;
+}
+.admin-overlay.show{ opacity:1; visibility:visible; }
+
+.admin-main{
+  display:flex; flex-direction:column;
+  min-width:0; overflow-y:auto;
+}
+
+/* Navbar */
+.admin-nav{
+  position:sticky; top:0; z-index:1040;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.75rem; padding:.75rem 1rem;
+  background:rgba(255,255,255,.7);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-left,.nav-right{ display:flex; align-items:center; gap:.75rem; }
+
+.btn-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:38px; width:38px; border-radius:10px;
+  border:1px solid var(--border); background:#fff;
+}
+.btn-primary{
+  height:38px; padding:0 .9rem; border-radius:12px;
+  border:1px solid rgba(25,135,84,.25);
+  color:#fff; background:var(--brand);
+}
+.nav-breadcrumb{ display:inline-flex; align-items:center; gap:.25rem; margin-left:.25rem; }
+.crumb{ font-weight:600; color:#2b3a4a; }
+
+.search{
+  position:relative; display:flex; align-items:center;
+  border:1px solid var(--border); border-radius:12px; background:#fff;
+  padding:0 .5rem; height:38px;
+}
+.search i{ margin-right:.35rem; color:#6b7785; }
+.search input{ border:0; outline:0; background:transparent; width:220px; font-size:.95rem; }
+
+.menu-wrap{ position:relative; }
+.dropdown-sheet{
+  position:absolute; right:0; top:calc(100% + 8px); min-width:240px;
+  padding:.4rem; border:1px solid var(--border); background:#fff;
+  border-radius:14px; box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.admin-content{ padding:16px; max-width:1200px; margin:0 auto; }
+@media (min-width:1400px){ .admin-content{ padding:24px; } }

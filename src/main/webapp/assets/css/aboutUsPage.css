@@ -1,0 +1,67 @@
+.about-page {
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(180deg, #f8fafc, #ffffff);
+  border-bottom: 1px solid #eef2f7;
+  padding: 36px 0 28px;
+}
+.hero-logo {
+  width: 96px;
+  height: auto;
+}
+.hero-title {
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+.hero-sub {
+  color: #475569;
+  margin: 6px 0 0;
+}
+
+/* CONTENT SECTIONS */
+.card-section {
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+.section-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+/* VALUES LIST */
+.values .list-group-item {
+  border: 0;
+  border-top: 1px dashed #e5e7eb;
+  padding-left: 0;
+  padding-right: 0;
+}
+.values .list-group-item:first-child {
+  border-top: 0;
+}
+
+/* CTA SECTION */
+.cta {
+  background: #f8fffb;
+  border: 1px solid #d9fbe3;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .hero-logo {
+    width: 76px;
+  }
+}
+
+/* Add navbar margin if header is included */
+.mt-navbar {
+    margin-top: 80px; /* Adjust if needed */
+}

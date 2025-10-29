@@ -1,0 +1,79 @@
+@charset "UTF-8";
+.contact-page {
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(180deg, #f8fafc, #ffffff);
+  border-bottom: 1px solid #eef2f7;
+  padding: 28px 0 18px;
+}
+.hero-title {
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+.hero-sub {
+  color: #475569;
+  margin: 6px 0 0;
+}
+
+/* FORM: captcha */
+.captcha-box {
+  min-width: 112px;
+  padding: 8px 10px;
+  background: #111827;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  user-select: none;
+  text-align: center;
+}
+.captcha-input {
+  /* max-width: 220px; */ /* Adjusted in JSP style block */
+}
+
+/* Info card mini-map (placeholder) */
+.mini-map {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid #eef2f7;
+  height: 180px;
+  overflow: hidden;
+}
+.mini-map-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(800px 400px at 10% 0%, rgba(34,197,94,.15), transparent 60%),
+    radial-gradient(600px 300px at 110% 30%, rgba(14,165,233,.15), transparent 55%),
+    #f8fafc;
+}
+.mini-map-mask {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0));
+}
+.mini-map-pin {
+  position: absolute;
+  font-size: 28px;
+  color: #22c55e;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -60%);
+}
+
+/* Cards */
+.card {
+  border-radius: 14px;
+}
+
+/* Ensure navbar margin is applied if you include header.jsp */
+.mt-navbar {
+    margin-top: 80px; /* Adjust if needed based on actual header height */
+}

@@ -1,0 +1,55 @@
+@charset "UTF-8";
+.mt-navbar {
+    margin-top: 80px; /* Adjust if your header height is different */
+}
+
+.course-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+/* Style for compact cards */
+.course-card.compact .card-body {
+  padding: 0.5rem !important;
+}
+.course-card.compact .card-title {
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+/* Style for extra small buttons */
+.btn-xs {
+  --bs-btn-padding-y: 0.15rem;
+  --bs-btn-padding-x: 0.35rem;
+  --bs-btn-font-size: 0.8rem;
+  border-radius: 0.35rem;
+}
+/* Hover effect for cards */
+.course-card:hover {
+  transform: translateY(-2px);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}
+/* Utility to clamp text to 2 lines */
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Style for discontinued cards */
+.course-card.discontinued {
+  filter: grayscale(0.25);
+  opacity: 0.85;
+}
+.course-card.discontinued .card-title a,
+.course-card.discontinued .card-text {
+  color: #6c757d !important;
+}
+
+/* Adjust floating label padding */
+.form-floating > label {
+    padding-top: 0.6rem;
+    font-size: 0.9rem;
+}

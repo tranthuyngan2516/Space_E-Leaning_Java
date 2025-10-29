@@ -1,0 +1,40 @@
+body {
+  background-color: rgb(26, 26, 26);
+}
+.brand-name {
+  font-weight: 700;
+}
+.main-text {
+   background-image: linear-gradient(
+    90deg,
+    #22c58c 0%,
+    #2dd4bf 40%,
+    #60a5fa 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+ 
+}
+
+.text-undecoration,
+.text-undecoration:hover {
+  text-decoration: none;
+}
+.custom-btn {
+  background: #198754;
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  display: inline-block;
+}
+.custom-btn:hover {
+  filter: brightness(0.95);
+  color: #fff;
+}
+.mt-navbar {
+  margin-top: 56px;
+}

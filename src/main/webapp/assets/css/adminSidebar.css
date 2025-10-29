@@ -1,0 +1,72 @@
+/* === ADMIN SIDEBAR (khớp adminSidebar.jsp) === */
+.admin-sidebar{
+  --sidebar-w:260px;
+  --sidebar-w-collapsed:84px;
+
+  grid-column:1 / 2;
+  position:sticky; top:0;
+  height:100vh; width:var(--sidebar-w);
+  background:#185f32;           /* nền xanh sidebar */
+  display:flex; flex-direction:column;
+  transition:width .2s ease; z-index:1036;
+  padding:14px 8px 12px;
+}
+.admin-sidebar.collapsed{ width:var(--sidebar-w-collapsed); }
+
+@media (max-width:1199.98px){
+  .admin-sidebar{
+    position:fixed; left:0; top:0;
+    transform:translateX(-100%); width:280px;
+    border-right:none; box-shadow:0 20px 60px rgba(0,0,0,.18);
+    border-radius:0 20px 20px 0;
+  }
+  .admin-sidebar.drawer-open{ transform:translateX(0); }
+}
+
+.sidebar-header{ padding:6px 8px 10px; }
+.brand{
+  display:flex; align-items:center; gap:10px; height:50px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:14px; padding:0 12px; background:#fff;
+}
+.brand i{ color:#198754; font-size:1.25rem; }
+.brand-text{ font-weight:700; color:#243042; letter-spacing:.2px; }
+
+.sidebar-line{ height:1px; background:rgba(255,255,255,.25); margin:8px 8px 10px; border-radius:1px; }
+
+.sidebar-scroll{ flex:1 1 auto; overflow:auto; padding:6px 4px; }
+.sidebar-scroll::-webkit-scrollbar{ width:8px; }
+.sidebar-scroll::-webkit-scrollbar-thumb{ background:rgba(0,0,0,.08); border-radius:8px; }
+
+.group-label{ font-size:1.1rem; font-weight:700; color:#ffffff; margin:6px 12px 8px; }
+
+/* MENU */
+.menu{ list-style:none; margin:0; padding:0; }           /* <-- bỏ bullet */
+.menu-item{
+  display:flex; align-items:center; gap:12px;
+  padding:10px 12px; margin:6px 6px;
+  border-radius:12px; color:#e9ecef; font-weight:700;
+  text-decoration:none; transition:.18s ease; position:relative;
+  border:1px solid transparent;
+}
+.menu-item i{ font-size:1.05rem; color:#ced4da; }
+.menu-item:hover{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(25,135,84,.16); color:#ffffff;
+}
+.menu-item.is-active{
+  background:rgba(255,255,255,.15);
+  border-color:rgba(25,135,84,.22); color:#ffffff; font-weight:700;
+  box-shadow: inset 0 0 0 1px rgba(25,135,84,.12);
+}
+.menu-item.is-active i{ color:#ffffff; }
+
+/* Footer trợ giúp */
+.sidebar-footer{ padding:10px 8px 16px; border-top:1px solid rgba(255,255,255,.25); }
+.help{
+  display:flex; align-items:center; gap:10px; padding:10px 12px;
+  border:1px dashed rgba(0,0,0,.08); border-radius:14px; background:#fff;
+}
+.help img{ width:54px; height:54px; object-fit:contain; } /* <-- KHỐNG CHẾ ẢNH */
+.help-text strong{ display:block; font-size:.95rem; color:#233246; }
+.help i{ font-size:1.25rem; color:#198754; }
