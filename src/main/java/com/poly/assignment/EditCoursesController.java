@@ -324,6 +324,7 @@ public class EditCoursesController extends HttpServlet {
         course.setImage(imagePathResult);
         return course;
     }
+    
 
     private void forwardForm(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {

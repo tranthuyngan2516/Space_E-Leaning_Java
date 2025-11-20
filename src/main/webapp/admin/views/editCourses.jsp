@@ -60,8 +60,9 @@
       <c:if test="${isEdit}">
         <input type="hidden" name="id" value="${course.id}" />
       </c:if>
-      <input type="hidden" name="existingImage" value="${not empty course.image ? course.image : ''}">
-
+<%--       <input type="hidden" name="existingImage" value="${not empty course.image ? course.image : ''}">
+ --%>
+ 			<input type="hidden" name="existingImage" value="${course.image != null ? course.image : ''}" />
       <div class="grid-2">
         <section class="card">
           <div class="card-body">

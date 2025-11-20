@@ -184,7 +184,7 @@
             image: (function(){
                 const imgPath = "${course.image}";
                 if (!imgPath) {
-                    return "${ctx}/images/placeholder-16x9.jpg";
+                    return "${ctx}/images/help-folder.jpg";
                 } else if (imgPath.startsWith('http')) {
                     return imgPath;
                 } else {
