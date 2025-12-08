@@ -5,17 +5,18 @@
 
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <c:set var="p" value="${profile}" />
-<c:set var="rawAvatar" value="${empty p.avatar ? '/images/Avatar.jpg' : p.avatar}"/>
-<c:choose>
-  <c:when test="${fn:startsWith(rawAvatar,'http')}">
-    <c:set var="avatarSrc" value="${rawAvatar}"/>
-  </c:when>
-  <c:otherwise>
-    <c:set var="avatarSrc" value="${ctx}${rawAvatar}"/>
-  </c:otherwise>
-</c:choose>
-<c:set var="successMsg" value="${requestScope.successMessage}" />
-<c:set var="errorMsg" value="${requestScope.errorMessage}" />
+
+<c:set var="avatarSrc" value="${ctx}/images/Avatar.jpg" />
+<c:if test="${not empty p.avatar}">
+    <c:choose>
+        <c:when test="${fn:startsWith(p.avatar, 'http')}">
+            <c:set var="avatarSrc" value="${p.avatar}" />
+        </c:when>
+        <c:otherwise>
+            <c:set var="avatarSrc" value="${ctx}${p.avatar}" />
+        </c:otherwise>
+    </c:choose>
+</c:if>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -28,304 +29,249 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <style>
         :root {
-            --green-600: #16a34a;
-            --green-700: #15803d;
-            --emerald-700: #047857;
-            --emerald-500: #10b981;
-            --slate-600: #475569;
-            --slate-500: #64748b;
-            --slate-200: #e2e8f0;
-            --card: #ffffff;
-            --ring: #e5e7eb;
+            --primary: #16a34a; --primary-hover: #15803d;
+            --bg-gradient: radial-gradient(1200px 800px at 10% -10%, rgba(16, 185, 129, 0.15), transparent 60%), #f8fafc;
         }
-        .account-page {
-            background: radial-gradient(1200px 800px at 10% -10%, rgba(16, 185, 129, 0.15), transparent 60%), radial-gradient(900px 600px at 110% 0%, rgba(14, 165, 233, 0.12), transparent 55%), #f6faf7;
-            min-height: 100vh;
-        }
-        .hero { position: relative; background: linear-gradient(135deg, #0f5132, #0b2e23); padding: 36px 0 64px; overflow: hidden; }
-        .hero::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(800px 400px at 0% 0%, rgba(16, 185, 129, 0.25), transparent 60%), radial-gradient(700px 500px at 120% 30%, rgba(14, 165, 233, 0.22), transparent 55%); filter: blur(8px); }
-        .hero-inner { position: relative; z-index: 1; }
-        .text-white-70 { color: rgba(255, 255, 255, 0.75); }
-        .hero-icon { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; font-size: 26px; backdrop-filter: blur(6px); }
-        .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 40px; background: radial-gradient(60% 30px at 50% 0, rgba(255, 255, 255, 0.9), transparent 70%); }
-        .main { margin-top: -40px; padding-bottom: 40px; }
-        .grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
-        .glass { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); border-radius: 18px; padding: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
-        .card-left .avatar-ring { position: relative; width: 132px; height: 132px; margin: 0 auto; border-radius: 50%; padding: 6px; background: conic-gradient(from 180deg, #22c55e, #0ea5e9, #a3e635, #22c55e); }
-        .card-left .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid #fff; }
-        .btn-change { position: absolute; right: 0; bottom: 0; transform: translate(20%, 20%); width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: #fff; color: var(--green-700); box-shadow: 0 8px 22px rgba(16, 185, 129, 0.25); }
-        .chips { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
-        .chip { padding: 6px 10px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; font-size: 12px; color: var(--slate-600); }
-        .quick-actions { display: grid; gap: 8px; }
-        .btn-quiet { border: 1px solid var(--ring); background: #fff; color: #111827; border-radius: 12px; padding: 10px 12px; text-align: left; font-weight: 600; }
-        .btn-quiet:hover { background: #f8fafc; }
-        .card-right { background: var(--card); border: 1px solid var(--ring); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
-        .card-head { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; background: linear-gradient(90deg, rgba(34, 197, 94, 0.08), transparent); }
-        .card-title { font-weight: 800; color: #0f5132; }
-        .card-body { padding: 16px; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
-        .field { display: flex; flex-direction: column; gap: 6px; }
-        .lbl { font-weight: 700; color: var(--slate-600); }
-        .form-control, .form-select { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--ring); background: #fff; }
-        .form-control:focus, .form-select:focus { outline: none; border-color: #a7f3d0; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
-        .actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: 4px; }
-        .btn-save { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 800; box-shadow: 0 10px 24px rgba(34, 197, 94, 0.25); }
-        .btn-save:disabled { opacity: 0.8; cursor: not-allowed; }
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: grid; place-items: center; z-index: 1050; }
-        .modal-card { width: min(560px, 94vw); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2); border: 1px solid var(--ring); }
-        .modal-header, .modal-footer { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; background: #f8fafc; }
-        .modal-body { padding: 16px; }
-        .btn-close { border: 0; background: transparent; width: 32px; height: 32px; }
-        .input-wrap { position: relative; }
-        .input-wrap .form-control { padding-right: 44px; }
-        .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 1px solid var(--ring); border-radius: 8px; background: #fff; display: grid; place-items: center; color: #334155; }
-        .strength .bar { height: 8px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
-        .strength .fill { height: 100%; width: 0; transition: width 0.25s ease; border-radius: 999px; }
-        .strength .fill.weak { background: #ef4444; }
-        .strength .fill.medium { background: #f59e0b; }
-        .strength .fill.good { background: #22c55e; }
-        .strength .fill.strong { background: #16a34a; }
-        .container { max-width: 1100px; }
-        hr { margin: 14px 0; color: #e5e7eb; }
-        @media (max-width: 991.98px) {
-            .grid { grid-template-columns: 1fr; }
-            .form-grid { grid-template-columns: 1fr; }
-        }
+        body { background: var(--bg-gradient); min-height: 100vh; }
+        .hero { background: linear-gradient(135deg, #0f5132, #0b2e23); padding: 40px 0 70px; position: relative; overflow: hidden; }
+        .hero-icon { width: 56px; height: 56px; background: rgba(255,255,255,0.15); border-radius: 14px; display: grid; place-items: center; color: white; font-size: 24px; backdrop-filter: blur(5px); }
+        .main-card { margin-top: -50px; border-radius: 16px; border: 0; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1); overflow: hidden; }
+        .avatar-wrapper { width: 140px; height: 140px; border-radius: 50%; padding: 4px; background: white; margin: 0 auto; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .btn-upload { position: absolute; bottom: 5px; right: 5px; width: 36px; height: 36px; border-radius: 50%; background: white; border: 1px solid #e5e7eb; display: grid; place-items: center; color: var(--primary); cursor: pointer; transition: 0.2s; }
+        .btn-upload:hover { background: #f3f4f6; transform: scale(1.05); }
+        .strength-bar { height: 6px; border-radius: 3px; background: #e5e7eb; margin-top: 8px; overflow: hidden; }
+        .strength-fill { height: 100%; width: 0; transition: width 0.3s ease, background 0.3s; }
+        .eye-icon { cursor: pointer; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #6c757d; }
     </style>
 </head>
-<body class="account-page">
+<body>
+    
     <header class="hero">
-        <div class="hero-inner container">
+        <div class="container position-relative z-1">
             <div class="d-flex align-items-center gap-3">
-                <div class="hero-icon">
-                    <i class="bi bi-person-gear"></i>
-                </div>
+                <div class="hero-icon"><i class="bi bi-person-gear"></i></div>
                 <div>
-                    <h1 class="display-6 fw-bold m-0 text-white">Hồ sơ cá nhân</h1>
-                    <p class="m-0 text-white-70">
-                        Quản lý thông tin của bạn và tuỳ chỉnh tài khoản.
-                    </p>
+                    <h1 class="h3 fw-bold text-white mb-0">Hồ sơ cá nhân</h1>
+                    <p class="text-white-50 mb-0">Quản lý thông tin và bảo mật tài khoản</p>
                 </div>
             </div>
         </div>
-        <div class="hero-wave"></div>
     </header>
 
-    <main class="container main">
-        <div class="grid">
-            <aside class="glass card-left">
-                <div class="text-center">
-                    <div class="avatar-ring">
-                        <img id="avatarPreview" src="${avatarSrc}" class="avatar" alt="avatar" />
-                        <button class="btn-change" onclick="pickAvatar()" title="Đổi ảnh">
-                            <i class="bi bi-camera"></i>
-                        </button>
-                    </div>
-                    <h5 class="mt-3 mb-1 fw-bold">
-                        <c:choose>
-                            <c:when test="${not empty p.firstName or not empty p.lastName}">
-                                ${p.firstName} ${p.lastName}
-                            </c:when>
-                            <c:otherwise>
-                                ${p.username}
-                            </c:otherwise>
-                        </c:choose>
-                    </h5>
-                    <div class="small text-muted">${p.email}</div>
-                    <div class="chips">
-                        <span class="chip"><i class="bi bi-shield-check me-1"></i> Đã xác thực</span>
-                        <span class="chip"><i class="bi bi-people me-1"></i> Thành viên</span>
-                    </div>
-                </div>
-                <hr />
-                <div class="quick-actions">
-                    <button class="btn-quiet" onclick="openPwModal()">
-                        <i class="bi bi-key me-2"></i> Đổi mật khẩu
-                    </button>
-                </div>
-                <input id="avatarFile" name="avatarFile" form="profileForm" class="d-none" type="file" accept="image/*" onchange="onAvatarFile(event)" />
-                <input type="hidden" id="existingAvatar" name="existingAvatar" form="profileForm" value="${p.avatar}" />
-                <input type="hidden" id="deleteAvatarFlag" name="deleteAvatar" form="profileForm" value="false" />
-            </aside>
-
-            <section class="card-right">
-                <div class="card-head">
-                    <div class="card-title">
-                        <i class="bi bi-pencil-square me-2"></i>Chỉnh sửa thông tin
-                    </div>
-                </div>
-                <div class="card-body">
-                    <form class="form-grid" method="post" action="${ctx}/user/account" id="profileForm" enctype="multipart/form-data">
-                        <input type="hidden" name="action" value="save">
-                        <div class="field">
-                            <label class="lbl"><i class="bi bi-person-badge me-1"></i>Username</label>
-                            <input name="username" type="text" class="form-control" placeholder="username" value="${p.username}" required>
-                        </div>
-                        <div class="field">
-                            <label class="lbl"><i class="bi bi-envelope me-1"></i>Email</label>
-                            <input type="email" class="form-control" value="${p.email}" disabled title="Không thể thay đổi email">
-                        </div>
-                        <div class="field">
-                            <label class="lbl"><i class="bi bi-person me-1"></i>Họ</label>
-                            <input name="lastName" type="text" class="form-control" placeholder="vd: Trần" value="${p.lastName}" required>
-                        </div>
-                        <div class="field">
-                            <label class="lbl"><i class="bi bi-person me-1"></i>Tên</label>
-                            <input name="firstName" type="text" class="form-control" placeholder="vd: Ngân" value="${p.firstName}" required>
-                        </div>
-                        <div class="field">
-                            <label class="lbl"><i class="bi bi-gender-ambiguous me-1"></i>Giới tính</label>
-                            <select name="gender" class="form-select">
-                                <option value="" ${empty p.gender ? 'selected' : ''}>-- Chọn --</option>
-                                <option value="male" ${p.gender == 'male' ? 'selected' : ''}>Nam</option>
-                                <option value="female" ${p.gender == 'female' ? 'selected' : ''}>Nữ</option>
-                                <option value="other" ${p.gender == 'other' ? 'selected' : ''}>Khác</option>
-                            </select>
-                        </div>
-                        <div class="actions">
-                            <button type="submit" class="btn-save">
-                                <i class="bi bi-save me-2"></i>Lưu thay đổi
+    <main class="container mb-5">
+        <div class="row g-4 justify-content-center">
+            
+            <div class="col-lg-4 col-md-5">
+                <div class="card main-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="avatar-wrapper mb-3">
+                            <img id="avatarPreview" src="${avatarSrc}" class="avatar-img" alt="User Avatar" onerror="this.src='${ctx}/images/Avatar.jpg'">
+                            <button type="button" class="btn-upload shadow-sm" onclick="triggerFileUpload()">
+                                <i class="bi bi-camera-fill"></i>
                             </button>
                         </div>
-                    </form>
+                        <h5 class="fw-bold mb-1">${fn:escapeXml(p.lastName)} ${fn:escapeXml(p.firstName)}</h5>
+                        <p class="text-muted small mb-3">${fn:escapeXml(p.username)}</p>
+                        
+                        <div class="d-flex justify-content-center gap-2 mb-4">
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">
+                                <i class="bi bi-check-circle me-1"></i>Thành viên
+                            </span>
+                        </div>
+                        <hr class="text-secondary-subtle">
+                        <div class="d-grid">
+                            <button class="btn btn-outline-dark fw-medium py-2" onclick="openPwModal()">
+                                <i class="bi bi-key me-2"></i>Đổi mật khẩu
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </section>
+            </div>
+
+            <div class="col-lg-8 col-md-7">
+                <div class="card main-card h-100">
+                    <div class="card-header bg-white border-bottom py-3 px-4">
+                        <h6 class="mb-0 fw-bold text-success">
+                            <i class="bi bi-pencil-square me-2"></i>Thông tin chi tiết
+                        </h6>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="${ctx}/user/account" method="post" enctype="multipart/form-data" id="profileForm">
+                            <input type="hidden" name="action" value="save">
+                            <input type="file" id="avatarFile" name="avatarFile" class="d-none" accept="image/*" onchange="previewImage(event)">
+                            <input type="hidden" name="existingAvatar" value="${fn:escapeXml(p.avatar)}">
+                            <input type="hidden" name="deleteAvatar" id="deleteAvatarFlag" value="false">
+
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold text-secondary small">Email (Không thể thay đổi)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                        <input type="email" class="form-control bg-light" value="${fn:escapeXml(p.email)}" disabled readonly>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold text-secondary small">Username</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                                        <input type="text" name="username" class="form-control" value="${fn:escapeXml(p.username)}" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-secondary small">Họ</label>
+                                    <input type="text" name="lastName" class="form-control" value="${fn:escapeXml(p.lastName)}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-secondary small">Tên</label>
+                                    <input type="text" name="firstName" class="form-control" value="${fn:escapeXml(p.firstName)}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-secondary small">Giới tính</label>
+                                    <select name="gender" class="form-select">
+                                        <option value="" ${empty p.gender ? 'selected' : ''}>-- Chọn --</option>
+                                        <option value="male" ${p.gender == 'male' ? 'selected' : ''}>Nam</option>
+                                        <option value="female" ${p.gender == 'female' ? 'selected' : ''}>Nữ</option>
+                                        <option value="other" ${p.gender == 'other' ? 'selected' : ''}>Khác</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-success px-4 py-2 fw-bold shadow-sm">
+                                    <i class="bi bi-save me-2"></i>Lưu thay đổi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
-    <div id="pwModal" class="modal-backdrop" style="display: none;">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h5 class="mb-0"><i class="bi bi-key me-2"></i>Đổi mật khẩu</h5>
-                <button type="button" class="btn-close" onclick="closePwModal()"></button>
-            </div>
-            <div class="modal-body">
-                <form method="post" action="${ctx}/user/account" id="passwordForm">
-                    <input type="hidden" name="action" value="changePassword">
-                    <label class="form-label fw-semibold">Mật khẩu mới</label>
-                    <div class="input-wrap">
-                        <input type="password" name="newPwd" id="newPwd" class="form-control" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" oninput="updatePasswordStrength()">
-                        <button type="button" class="eye" onclick="togglePasswordVisibility('newPwd', 'newPwdEye')">
-                            <i id="newPwdEye" class="bi bi-eye"></i>
-                        </button>
-                    </div>
-                    <small id="lengthCheck" class="d-block mt-1 text-danger">Yêu cầu: ít nhất 6 ký tự</small>
-                    <div class="strength mt-2" aria-hidden="true">
-                        <div class="bar"><div id="strengthBar" class="fill weak" style="width: 0%"></div></div>
-                        <div class="label small ms-1">Độ mạnh: <b id="strengthLabel">Yếu</b></div>
-                    </div>
-                    <label class="form-label fw-semibold mt-3">Xác nhận mật khẩu</label>
-                    <div class="input-wrap">
-                        <input type="password" id="confirmPwd" class="form-control" autocomplete="new-password" placeholder="Nhập lại mật khẩu" oninput="checkPasswordMatch()">
-                        <button type="button" class="eye" onclick="togglePasswordVisibility('confirmPwd', 'confirmPwdEye')">
-                            <i id="confirmPwdEye" class="bi bi-eye"></i>
-                        </button>
-                    </div>
-                    <small id="matchCheck" class="d-block mt-1"></small>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-light" onclick="closePwModal()">Huỷ</button>
-                <button class="btn btn-success" onclick="savePassword()" id="savePwBtn" disabled>
-                    <i class="bi bi-save me-1"></i> Lưu
-                </button>
+    <div class="modal fade" id="pwModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-shield-lock me-2"></i>Đổi mật khẩu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form action="${ctx}/user/account" method="post" id="pwdForm">
+                        <input type="hidden" name="action" value="changePassword">
+                        
+                        <div class="mb-3 position-relative">
+                            <label class="form-label fw-semibold small">Mật khẩu mới</label>
+                            <input type="password" name="newPwd" id="newPwd" class="form-control" placeholder="Tối thiểu 6 ký tự" oninput="checkStrength()">
+                            <i class="bi bi-eye-slash eye-icon" id="eye1" onclick="toggleEye('newPwd', 'eye1')"></i>
+                            <div class="strength-bar"><div id="bar" class="strength-fill"></div></div>
+                            <small id="strengthText" class="text-muted" style="font-size: 0.75rem;">Độ mạnh: Chưa nhập</small>
+                        </div>
+
+                        <div class="mb-3 position-relative">
+                            <label class="form-label fw-semibold small">Xác nhận mật khẩu</label>
+                            <input type="password" id="confirmPwd" class="form-control" placeholder="Nhập lại mật khẩu" oninput="checkMatch()">
+                            <i class="bi bi-eye-slash eye-icon" id="eye2" onclick="toggleEye('confirmPwd', 'eye2')"></i>
+                            <small id="matchMsg" class="d-block mt-1" style="font-size: 0.8rem; min-height: 1.2em;"></small>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="button" id="btnSavePwd" onclick="submitPwd()" class="btn btn-primary fw-bold" disabled>Xác nhận đổi</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        function pickAvatar() { document.getElementById('avatarFile').click(); }
-        function onAvatarFile(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const url = URL.createObjectURL(file);
-            document.getElementById('avatarPreview').src = url;
-            document.getElementById('deleteAvatarFlag').value = 'false';
-        }
-        function clearAvatarSelection() {
-             document.getElementById('avatarFile').value = '';
-             document.getElementById('avatarPreview').src = "${avatarSrc}";
-             document.getElementById('deleteAvatarFlag').value = 'true';
-        }
-        let showNewPwd = false;
-        let showConfirmPwd = false;
-        function openPwModal() {
-            document.getElementById('pwModal').style.display = 'grid';
-            document.getElementById('newPwd').value = '';
-            document.getElementById('confirmPwd').value = '';
-            updatePasswordStrength();
-            checkPasswordMatch();
-        }
-        function closePwModal() { document.getElementById('pwModal').style.display = 'none'; }
-        function togglePasswordVisibility(fieldId, eyeIconId) {
-            const field = document.getElementById(fieldId);
-            const eyeIcon = document.getElementById(eyeIconId);
-            if (field.type === 'password') { field.type = 'text'; eyeIcon.className = 'bi bi-eye-slash'; }
-            else { field.type = 'password'; eyeIcon.className = 'bi bi-eye'; }
-        }
-        function updatePasswordStrength() {
-            const password = document.getElementById('newPwd').value;
-            const strengthBar = document.getElementById('strengthBar');
-            const strengthLabel = document.getElementById('strengthLabel');
-            const lengthCheck = document.getElementById('lengthCheck');
-            const checks = { length: password.length >= 6, lower: /[a-z]/.test(password), upper: /[A-Z]/.test(password), digit: /\d/.test(password), special: /[^A-Za-z0-9]/.test(password) };
-            const strengthScore = Object.values(checks).filter(Boolean).length;
-            const strengthPercent = (strengthScore / 5) * 100;
-            strengthBar.style.width = strengthPercent + '%';
-            let strengthClass = 'weak'; let label = 'Yếu';
-            if (strengthScore <= 2) { strengthClass = 'weak'; label = 'Yếu'; }
-            else if (strengthScore === 3) { strengthClass = 'medium'; label = 'Trung bình'; }
-            else if (strengthScore === 4) { strengthClass = 'good'; label = 'Khá'; }
-            else { strengthClass = 'strong'; label = 'Mạnh'; }
-            strengthBar.className = 'fill ' + strengthClass;
-            strengthLabel.textContent = label;
-            if (checks.length) { lengthCheck.textContent = 'Hợp lệ: ≥ 6 ký tự'; lengthCheck.className = 'd-block mt-1 text-success'; }
-            else { lengthCheck.textContent = 'Yêu cầu: ít nhất 6 ký tự'; lengthCheck.className = 'd-block mt-1 text-danger'; }
-            checkPasswordMatch();
-        }
-        function checkPasswordMatch() {
-            const newPwd = document.getElementById('newPwd').value;
-            const confirmPwd = document.getElementById('confirmPwd').value;
-            const matchCheck = document.getElementById('matchCheck');
-            const savePwBtn = document.getElementById('savePwBtn');
-            if (!confirmPwd) { matchCheck.textContent = ''; matchCheck.className = 'd-block mt-1'; savePwBtn.disabled = true; return; }
-            if (confirmPwd === newPwd) { matchCheck.textContent = 'Khớp mật khẩu'; matchCheck.className = 'd-block mt-1 text-success'; savePwBtn.disabled = newPwd.length < 6; }
-            else { matchCheck.textContent = 'Mật khẩu xác nhận không trùng khớp'; matchCheck.className = 'd-block mt-1 text-danger'; savePwBtn.disabled = true; }
-        }
-        function savePassword() {
-            const newPwd = document.getElementById('newPwd').value;
-            const confirmPwd = document.getElementById('confirmPwd').value;
-            if (newPwd.length < 6) { Swal.fire({ icon: 'warning', title: 'Mật khẩu yếu', text: 'Mật khẩu phải từ 6 ký tự trở lên.', confirmButtonColor: '#16a34a' }); return; }
-            if (newPwd !== confirmPwd) { Swal.fire({ icon: 'error', title: 'Lỗi', text: 'Mật khẩu xác nhận không trùng khớp.', confirmButtonColor: '#16a34a' }); return; }
-            document.getElementById('passwordForm').submit();
-        }
-        document.getElementById('profileForm').addEventListener('submit', function(e) {
-            const username = this.username.value.trim();
-            const firstName = this.firstName.value.trim();
-            const lastName = this.lastName.value.trim();
-            if (!username || !firstName || !lastName) {
-                e.preventDefault();
-                Swal.fire({ icon: 'warning', title: 'Thiếu thông tin', text: 'Vui lòng nhập đầy đủ Username, Họ và Tên.', confirmButtonColor: '#16a34a' });
-                return false;
+        function triggerFileUpload() { document.getElementById('avatarFile').click(); }
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('avatarPreview').src = URL.createObjectURL(file);
+                document.getElementById('deleteAvatarFlag').value = 'false';
             }
-        });
-        document.getElementById('pwModal').addEventListener('click', function(e) { if (e.target === this) { closePwModal(); } });
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById('pwModal'));
+        function openPwModal() { modal.show(); }
+        
+        function toggleEye(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if(input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            }
+        }
+
+        function checkStrength() {
+            const val = document.getElementById('newPwd').value;
+            const bar = document.getElementById('bar');
+            const txt = document.getElementById('strengthText');
+            
+            let score = 0;
+            if(val.length >= 6) score++;
+            if(/[A-Z]/.test(val)) score++;
+            if(/[0-9]/.test(val)) score++;
+            if(/[^A-Za-z0-9]/.test(val)) score++;
+
+            let color = '#ef4444'; 
+            let width = '0%';
+            let label = 'Quá ngắn';
+
+            if(val.length > 0 && val.length < 6) { width = '20%'; label = 'Quá ngắn'; }
+            else if(score === 1) { width = '40%'; label = 'Yếu'; color = '#ef4444'; }
+            else if(score === 2) { width = '60%'; label = 'Trung bình'; color = '#f59e0b'; }
+            else if(score >= 3) { width = '80%'; label = 'Mạnh'; color = '#22c55e'; }
+            else if(score === 4) { width = '100%'; label = 'Rất mạnh'; color = '#16a34a'; }
+
+            bar.style.width = width;
+            bar.style.backgroundColor = color;
+            txt.innerText = 'Độ mạnh: ' + label;
+            checkMatch();
+        }
+
+        function checkMatch() {
+            const p1 = document.getElementById('newPwd').value;
+            const p2 = document.getElementById('confirmPwd').value;
+            const msg = document.getElementById('matchMsg');
+            const btn = document.getElementById('btnSavePwd');
+
+            if(p2 === '') { msg.innerText = ''; btn.disabled = true; return; }
+            
+            if(p1 === p2 && p1.length >= 6) {
+                msg.innerText = 'Mật khẩu khớp!';
+                msg.className = 'd-block mt-1 text-success';
+                btn.disabled = false;
+            } else {
+                msg.innerText = p1.length < 6 ? 'Mật khẩu phải >= 6 ký tự' : 'Mật khẩu không khớp';
+                msg.className = 'd-block mt-1 text-danger';
+                btn.disabled = true;
+            }
+        }
+
+        function submitPwd() {
+            document.getElementById('pwdForm').submit();
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const successMsg = "${fn:escapeXml(successMsg)}";
-            const errorMsg = "${fn:escapeXml(errorMsg)}";
-            if (successMsg) {
-                Swal.fire({ icon: 'success', title: 'Thành công!', text: successMsg, confirmButtonText: 'OK', confirmButtonColor: '#16a34a' });
-            } else if (errorMsg) {
-                 Swal.fire({ icon: 'error', title: 'Có lỗi xảy ra', text: errorMsg, confirmButtonText: 'Đóng', confirmButtonColor: '#dc3545' });
-            }
-            if (window.location.search.includes('msg=') || window.location.search.includes('error=')) {
-                 const url = new URL(window.location);
-                 url.searchParams.delete('msg');
-                 url.searchParams.delete('error');
-                 window.history.replaceState({}, document.title, url);
+            const success = "${fn:escapeXml(successMessage)}";
+            const error = "${fn:escapeXml(errorMessage)}";
+            
+            if(success) Swal.fire({ icon: 'success', title: 'Thành công', text: success, timer: 2000, showConfirmButton: false });
+            if(error) Swal.fire({ icon: 'error', title: 'Lỗi', text: error });
+
+            if(window.location.search.includes('action')) {
+                const url = new URL(window.location);
+                url.searchParams.delete('action'); 
+                window.history.replaceState({}, '', url);
             }
         });
     </script>

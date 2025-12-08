@@ -36,7 +36,6 @@ public class EditCoursesBeans {
     public Map<String, String> getErrors(boolean isEditMode) {
         Map<String, String> errors = new HashMap<>();
 
-        // Basic Field Validations
         if (isBlank(title)) {
             errors.put("title", "Tiêu đề khoá học không được để trống.");
         }

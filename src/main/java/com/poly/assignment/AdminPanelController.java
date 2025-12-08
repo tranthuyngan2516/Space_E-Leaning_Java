@@ -23,37 +23,43 @@ public class AdminPanelController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        List<Course> courses;
-        List<User> users;
-        String coursesError = null;
-        String usersError = null;
-
-        try {
-            courses = courseServices.getAllCourses();
-        } catch (Exception e) {
-            System.err.println("Error fetching courses for admin panel: " + e.getMessage());
-            e.printStackTrace();
-            coursesError = "Could not load courses.";
-            courses = java.util.List.of();
+        String currentTab = request.getParameter("tab");
+        if (currentTab == null || currentTab.isEmpty()) {
+            currentTab = "courses";
         }
 
-        try {
-            users = userServices.findAll();
-        } catch (Exception e) {
-            System.err.println("Error fetching users for admin panel: " + e.getMessage());
-            e.printStackTrace();
-            usersError = "Could not load users.";
-            users = java.util.List.of();
+        String fType = request.getParameter("fType");
+        String fStatus = request.getParameter("fStatus");
+        String fSearch = request.getParameter("fSearch");
+
+        String fRole = request.getParameter("fRole");
+
+        int totalCoursesCount = courseServices.countAllCourses();
+        int paidCoursesCount = courseServices.countPaidCourses();
+        int totalUsersCount = userServices.countAllUsers();
+        
+        double paidRate = 0;
+        if (totalCoursesCount > 0) {
+            paidRate = (paidCoursesCount * 100.0) / totalCoursesCount;
         }
 
-        request.setAttribute("courses", courses);
-        request.setAttribute("users", users);
-        request.setAttribute("coursesError", coursesError);
-        request.setAttribute("usersError", usersError);
+        List<Course> filteredCourses = courseServices.searchCourses(fSearch, fType, fStatus, null, null);
+        List<User> filteredUsers = userServices.searchUsers(fRole);
+
+        request.setAttribute("courses", filteredCourses);
+        request.setAttribute("users", filteredUsers);
+        
+        request.setAttribute("totalCoursesCount", totalCoursesCount);
+        request.setAttribute("totalUsersCount", totalUsersCount);
+        request.setAttribute("paidRate", paidRate);
+
+        request.setAttribute("currentTab", currentTab);
+        request.setAttribute("fType", fType);
+        request.setAttribute("fStatus", fStatus);
+        request.setAttribute("fSearch", fSearch);
+        request.setAttribute("fRole", fRole);
 
         request.setAttribute("pageTitle", "Admin - Dashboard");
-        request.setAttribute("breadcrumb", "Admin › Dashboard");
-
         request.setAttribute("body", "/admin/views/adminPanel.jsp");
 
         request.getRequestDispatcher("/layout/adminLayout.jsp").forward(request, response);

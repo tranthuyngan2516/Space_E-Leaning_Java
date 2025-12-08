@@ -258,5 +258,44 @@ public class UserServices {
         return 0;
     }
     
+    
+    public int countAllUsers() {
+        String sql = "SELECT COUNT(*) FROM users";
+        try (Connection conn = DatabaseConnect.dbConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) return rs.getInt(1);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    public List<User> searchUsers(String role) {
+        List<User> users = new ArrayList<>();
+        String sql = "SELECT * FROM users WHERE 1=1 ";
+        if (role != null && !role.isEmpty()) {
+            sql += "AND role = ? ";
+        }
+        sql += "ORDER BY id DESC";
+
+        try (Connection conn = DatabaseConnect.dbConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            if (role != null && !role.isEmpty()) {
+                ps.setString(1, role);
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    users.add(mapResultSetToUser(rs)); 
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return users;
+    }
+    
    
 }
